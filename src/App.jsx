@@ -45,7 +45,7 @@ export default function App() {
           </Route>
 
           {/* Panel interno: solo ADMIN y VENDEDOR */}
-          <Route element={<ProtectedRoute roles={[ROLES.ADMIN, ROLES.VENDEDOR]} />}>
+          <Route element={<ProtectedRoute roles={[ROLES.ADMIN]} />}>
             <Route path="/admin" element={<PanelLayout />}>
               <Route index element={<Navigate to="productos" replace />} />
               <Route path="productos" element={<ProductosPanel />} />

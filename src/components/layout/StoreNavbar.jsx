@@ -16,7 +16,7 @@ export default function StoreNavbar() {
     const cerrarMenu = () => setMenuAbierto(false);
 
     const cerrarSesion = async () => {
-        await logout();
+        if (!(await logout())) return;
         cerrarMenu();
         navegar('/');
     };
@@ -105,7 +105,7 @@ export default function StoreNavbar() {
                                     Mi cuenta
                                 </Dropdown.Item>
 
-                                {hasRole(ROLES.ADMIN, ROLES.VENDEDOR) && (
+                                {hasRole(ROLES.ADMIN) && (
 
                                     <Dropdown.Item
                                         as={Link}

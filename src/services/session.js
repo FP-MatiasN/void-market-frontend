@@ -1,27 +1,33 @@
-// Guarda la sesión en localStorage para que sobreviva a las recargas (lo pide la pauta).
-// Tiene su riesgo, porque JavaScript puede leerlo. Por eso React escapa lo que muestra,
-// el token vence y se revisa, y se borra al cerrar sesión.
-// Más seguro sería una cookie httpOnly desde el backend.
+let sesion = null;
 
-const CLAVE = 'auth_session';
-
-export function saveSession(sesion) {
-  localStorage.setItem(CLAVE, JSON.stringify(sesion));
+export function saveSession(nueva) {
+    sesion = nueva;
+    window.dispatchEvent(new Event('auth:changed'));
 }
 
 export function loadSession() {
-  try {
-    const crudo = localStorage.getItem(CLAVE);
-    return crudo ? JSON.parse(crudo) : null;
-  } catch {
-    return null;
-  }
+    return sesion;
 }
 
 export function clearSession() {
-  localStorage.removeItem(CLAVE);
+    sesion = null;
+    localStorage.removeItem('auth_session');
+    window.dispatchEvent(new Event('auth:changed'));
 }
 
 export function getToken() {
-  return loadSession()?.token ?? null;
+    return sesion?.token ?? null;
+}
+
+export function normalizarSesion(datos) {
+    const usuario = datos.usuario;
+
+    return {
+        token: datos.accessToken,
+        user: {
+            ...usuario,
+            email: usuario.correo,
+            rol: usuario.rolNombre
+        }
+    };
 }
